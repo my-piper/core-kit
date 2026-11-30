@@ -100,6 +100,17 @@ export class JobsQueue<T> {
     this.logger.debug("Queue is closed");
   }
 
+  /**
+   * Whether this queue has workers and every one of them is running and not
+   * closing: a closed worker reports running until its main loop exits.
+   */
+  isRunning(): boolean {
+    return (
+      this.workers.length > 0 &&
+      this.workers.every((w) => w.isRunning() && !w.closing)
+    );
+  }
+
   async metrics(): Promise<string> {
     return this.bull.exportPrometheusMetrics();
   }
