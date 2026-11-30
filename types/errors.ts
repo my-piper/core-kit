@@ -30,11 +30,11 @@ export class PenTestingError extends Error {
 export class DataError extends Error {
   @Expose()
   @Transform(objectTransformer)
-  details: object | object[];
+  details?: object | object[];
 
   constructor(
     message: string = "Data error",
-    details: object = {},
+    details?: object | object[],
     stack?: string
   ) {
     super(message);
